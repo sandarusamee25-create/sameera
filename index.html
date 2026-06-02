@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sameera MS Office - Professional Office Package Services</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #003366; 
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #00bcd4; 
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-left: 20px;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #00bcd4;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0,51,102,0.9) 0%, rgba(0,27,54,0.95) 100%), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #00bcd4;
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0097a7;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Categories Section */
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #003366;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: #00bcd4;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .category-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #003366;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .category-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #00bcd4;
+        }
+
+        .category-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #003366;
+        }
+
+        /* CV Showcase Section */
+        .cv-section {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-top: 40px;
+        }
+
+        .cv-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .cv-container {
+                grid-template-columns: 1fr;
+            }
+            .navbar-container {
+                flex-direction: column;
+            }
+            .nav-menu {
+                margin-top: 15px;
+            }
+        }
+
+        .cv-sidebar {
+            background-color: #003366;
+            color: #ffffff;
+            padding: 30px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .cv-profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            margin: 0 auto 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #003366;
+            font-weight: bold;
+        }
+
+        .cv-sidebar h2 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .cv-sidebar p {
+            font-size: 14px;
+            color: #00bcd4;
+            margin-bottom: 20px;
+        }
+
+        .cv-info {
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .cv-info-item {
+            margin-bottom: 15px;
+        }
+
+        .cv-info-title {
+            font-weight: bold;
+            color: #00bcd4;
+        }
+
+        .cv-main h2 {
+            color: #003366;
+            border-bottom: 2px solid #f4f7f6;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            margin-top: 25px;
+            font-size: 20px;
+        }
+
+        .cv-main h2:first-child {
+            margin-top: 0;
+        }
+
+        .job-title, .edu-title {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .job-company, .edu-school {
+            color: #666;
+            font-style: italic;
+            font-size: 14px;
+        }
+
+        .job-date, .edu-date {
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #25D366; 
+            color: white;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #1ebd58;
+            transform: scale(1.05);
+        }
+
+        footer {
+            background-color: #001b36;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">Sameera <span>MS Office</span></div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#categories" class="nav-link">Categories</a></li>
+                <li class="nav-item"><a href="#sample-cv" class="nav-link">Sample CV</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>Professional Office Package & Presentation Solutions</h1>
+            <p>High-quality Microsoft Word, Excel, and Powerpoint creations tailored precisely to your requirements.</p>
+            <a href="#contact" class="btn">Get Started Now</a>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section id="categories">
+            <h2 class="section-title">Our Services & Categories</h2>
+            <div class="categories-grid">
+                
+                <div class="category-card">
+                    <div class="category-icon">📊</div>
+                    <h3>MS PowerPoint</h3>
+                    <p>Creative presentation designs for business pitches, assignments, and academic slides.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">📝</div>
+                    <h3>MS Word Documents</h3>
+                    <p>Expert layout design, professional typing, reports, and modern CV templates.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">📈</div>
+                    <h3>MS Excel Sheets</h3>
+                    <p>Data management, automated spreadsheet formulas, and visual dashboards.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="sample-cv">
+            <h2 class="section-title">Sample Work Showcase (Professional CV)</h2>
+            
+            <div class="cv-section">
+                <div class="cv-container">
+                    
+                    <div class="cv-sidebar">
+                        <div class="cv-profile-img">S</div>
+                        <h2>Sameera Perera</h2>
+                        <p>Office Automation Specialist</p>
+                        
+                        <div class="cv-info">
+                            <div class="cv-info-item">
+                                <div class="cv-info-title">WhatsApp</div>
+                                <div>+94 76 101 2654</div>
+                            </div>
+                            <div class="cv-info-item">
+                                <div class="cv-info-title">Address</div>
+                                <div>Colombo, Sri Lanka</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cv-main">
+                        <h2>Professional Summary</h2>
+                        <p>Expertise in creating impactful presentations, data sheets, and sophisticated corporate documentation.</p>
+                        
+                        <h2>Work Experience</h2>
+                        <div>
+                            <div class="job-title">Senior Office Assistant</div>
+                            <div class="job-company">Corporate Solution Ltd.</div>
+                            <div class="job-date">2023 - Present</div>
+                        </div>
+
+                        <h2>Education</h2>
+                        <div>
+                            <div class="edu-title">Diploma in Information Technology</div>
+                            <div class="edu-school">NIBM</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-section">
+                <p style="font-size: 18px; margin-bottom: 10px;">වැඩක් කරවා ගැනීමට හෝ විස්තර දැනගැනීමට කෙලින්ම WhatsApp හරහා සම්බන්ධ වන්න.</p>
+                <a href="https://wa.me/94761012654" target="_blank" class="whatsapp-btn">
+                    💬 Chat on WhatsApp (076 101 2654)
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Sameera MS Office. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
